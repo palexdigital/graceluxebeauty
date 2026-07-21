@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grace Luxe Beauty - Professional Makeup Artistry</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #bd199c; }
+        .serif-font { font-family: 'Playfair Display', serif; }
+        
+        /* Background video switcher setup */
+        .video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            z-index: 0;
+        }
+        .video-bg.active {
+            opacity: 1;
+        }
+        
+        .page-view { display: block; }
+        
+        .highlight-search {
+            outline: 3px solid #ffffff;
+            outline-offset: 4px;
+            transition: outline 0.3s ease-in-out;
+        }
+
+        /* Continuous Horizontal Image Slider Animation (Left to Right) */
+        @keyframes slideLeftToRight {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+        }
+
+        .slider-track {
+            display: flex;
+            width: max-content;
+            animation: slideLeftToRight 35s linear infinite;
+        }
+        
+        .slider-track:hover {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="text-gray-900 overflow-x-hidden" style="background-color: #bd199c;">
+
+    <header class="border-b border-pink-300/30 py-4 px-6 flex justify-between items-center sticky top-0 z-50 shadow-md" style="background-color: #bd199c;">
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="switchPage('home')">
+            <img src="logo.jpg" alt="Grace Luxe Beauty Logo" class="h-10 w-10 rounded-full object-cover border border-white/40">
+            <span class="text-xl font-bold tracking-widest serif-font uppercase text-white">Grace Luxe Beauty</span>
+        </div>
+        <div class="hidden md:flex space-x-6 text-sm font-medium text-white">
+            <span class="cursor-pointer hover:underline" onclick="switchPage('home')">Home</span>
+            <span class="cursor-pointer hover:underline" onclick="navigateToMasterclass()">Makeup Masterclass</span>
+            <span class="cursor-pointer hover:underline" onclick="navigateToBooking()">Book Appointment</span>
+        </div>
+        <div class="flex items-center space-x-2">
+            <form onsubmit="handleSearch(event)" class="relative flex items-center">
+                <input type="text" id="searchInput" placeholder="Search looks & services..." class="border border-white/40 rounded-full px-3 py-1 text-xs focus:outline-none focus:border-white w-32 md:w-48 bg-white/10 text-white placeholder-gray-200">
+                <button type="submit" class="absolute right-2 text-gray-200 hover:text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </header>
+
+    <main id="home-view" class="page-view">
+        <section class="relative py-24 px-8 md:px-16 flex flex-col md:flex-row items-center justify-between min-h-[550px] overflow-hidden bg-black text-white">
+            <video class="video-bg active" autoplay loop muted playsinline>
+                <source src="video01.mp4" type="video/mp4">
+            </video>
+            <video class="video-bg" autoplay loop muted playsinline>
+                <source src="video02.mp4" type="video/mp4">
+            </video>
+            <video class="video-bg" autoplay loop muted playsinline>
+                <source src="video03.mp4" type="video/mp4">
+            </video>
+
+            <div class="absolute inset-0 bg-black/50 z-10"></div>
+
+            <div class="w-full md:w-1/2 flex justify-center mb-8 md:mb-0 relative z-20">
+                <img src="logo.jpg" alt="Grace Luxe Beauty Logo" class="w-72 h-72 object-cover rounded-full border-2 border-white/40 shadow-xl">
+            </div>
+
+            <div class="max-w-xl space-y-6 relative z-20 text-left">
+                <h1 class="text-4xl md:text-6xl font-light serif-font leading-tight">
+                    Professional Artistry<br><span class="italic">Flawless Finish</span>
+                </h1>
+                <p class="text-gray-200 text-sm md:text-base">
+                    Soft & Full Glam for Graduations, Matric Dances, Weddings & Special Events based in Haasendal, Cape Town.
+                </p>
+                <div class="space-y-4">
+                    <button onclick="navigateToBooking()" class="bg-white text-black text-xs uppercase tracking-widest px-6 py-3 rounded-full hover:bg-gray-200 transition font-semibold">
+                        Book An Appointment
+                    </button>
+                    <p class="text-xs tracking-wider font-semibold block pt-2 text-white">Strictly for bookings & enquiries: <a href="https://wa.me/27844428383" target="_blank" class="underline">084 442 8383</a></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-12 px-6 max-w-7xl mx-auto text-white">
+            <div class="mb-8">
+                <h2 class="text-2xl font-light serif-font mb-2">Our Services & Work</h2>
+                <p class="text-pink-100 text-sm">Serving Greater Cape Town, the Northern Suburbs & the Winelands (In-Studio, Housecalls & Travel).</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-gray-900">
+                <div class="bg-pink-100 p-4 flex flex-col justify-between rounded-lg min-h-[350px]">
+                    <h3 class="font-bold text-lg mb-2 serif-font">Explore soft glam, full glam, and high-end makeup artistry.</h3>
+                    <img src="image02.jpg" alt="Soft Glam Makeup" class="w-full h-52 object-cover rounded shadow-xs">
+                </div>
+                <div class="bg-white/95 rounded-lg overflow-hidden border border-gray-100 flex flex-col">
+                    <img src="image03.jpg" alt="Soft Glam Look" class="w-full h-64 object-cover">
+                    <div class="p-4 flex-grow flex flex-col justify-between">
+                        <p class="text-xs text-pink-700 font-bold uppercase tracking-widest mb-1">Soft Glam Makeup</p>
+                        <p class="text-sm text-gray-600">A natural, luminous everyday-to-evening look designed to highlight your natural features.</p>
+                    </div>
+                </div>
+                <div class="bg-white/95 rounded-lg overflow-hidden border border-gray-100 flex flex-col">
+                    <img src="image04.jpg" alt="Full Glam Makeup" class="w-full h-64 object-cover">
+                    <div class="p-4 flex-grow flex flex-col justify-between">
+                        <p class="text-xs text-pink-700 font-bold uppercase tracking-widest mb-1">Full Glam Makeup</p>
+                        <p class="text-sm text-gray-600">Bold, camera-ready makeup tailored for special occasions, graduations, and matric dances.</p>
+                    </div>
+                </div>
+                <div class="bg-white/95 rounded-lg overflow-hidden border border-gray-100 flex flex-col">
+                    <img src="image05.jpg" alt="Bridal Artistry" class="w-full h-64 object-cover">
+                    <div class="p-4 flex-grow flex flex-col justify-between">
+                        <p class="text-xs text-pink-700 font-bold uppercase tracking-widest mb-1">Bridal & Special Events</p>
+                        <p class="text-sm text-gray-600">Elegantly structured makeup artistry offering timeless beauty for brides and wedding parties.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-12 px-6 max-w-7xl mx-auto border-t border-white/20 text-white">
+            <h2 class="text-2xl font-light serif-font mb-6">Where We Work</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white/10 backdrop-blur-md p-6 rounded-xl border border-white/20">
+                    <h3 class="text-xl font-semibold mb-2 serif-font">In-Studio</h3>
+                    <p class="text-sm text-pink-100">Sessions hosted at our serene Haasendal, Cape Town studio setup.</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md p-6 rounded-xl border border-white/20">
+                    <h3 class="text-xl font-semibold mb-2 serif-font">Housecalls</h3>
+                    <p class="text-sm text-pink-100">We come directly to you — R450 call-out fee (excl. transport), charged at R9/km per AA rates.</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md p-6 rounded-xl border border-white/20">
+                    <h3 class="text-xl font-semibold mb-2 serif-font">Travel</h3>
+                    <p class="text-sm text-pink-100">Available for special events further afield across the Winelands & Northern Suburbs — enquire for a quote.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-12 border-t border-white/20 overflow-hidden text-white">
+            <div class="max-w-7xl mx-auto px-6 mb-6">
+                <h2 class="text-2xl font-light serif-font">Featured Work Gallery</h2>
+                <p class="text-pink-100 text-sm">A visual showcase of transformations, client glams, and artistry looks.</p>
+            </div>
+            <div class="relative w-full overflow-hidden">
+                <div class="slider-track">
+                    <div class="flex gap-4 pr-4">
+                        <img src="image01.jpg" alt="Gallery Image 1" class="w-64 h-64 object-cover rounded-xl shadow-lg flex-shrink-0">
+                        <img src="image02.jpg" alt="Gallery Image 2" class="w-64 h-64 object-cover rounded-xl shadow-lg flex-shrink-0">
+                        <img src="image03.jpg" alt="Gallery Image 3" class="w-64 h-64 object-cover rounded-xl shadow-lg flex-shrink-0">
+                        <img src="image04.jpg" alt="Gallery Image 4" class="w-64 h-64 object-cover rounded-xl shadow-lg flex-shrink-0">
+                        <img src="image05.jpg" alt="Gallery Image 5" class="w-64 h-64 object-cover rounded-xl shadow-lg flex-shrink-0">
+                        <img src="image06.jpg" alt="Gallery Image 6" class="w-64 h-64 object-cover rounded-xl shadow-lg flex-shrink-0">
+                        <img src="image07.jpg" alt="Gallery Image 7" class="w-64 h-64 object-cover rounded-xl shadow-lg flex-shrink-0">
+                        <img src="image08.jpg" alt="Gallery Image 8" class="w-64 h-64 object-cover rounded-xl shadow-lg flex-shrink-0">
+                        <img src="image09.jpg" alt="Gallery Image 9" class="w-64 h-64 object-cover rounded-xl shadow-lg flex-shrink-0">
+                        <img src="image10.jpg" alt="Gallery Image 10" class="w-64 h-64 object-cover rounded-xl shadow-lg flex-shrink-0">
+                        <img src="image11.jpg" alt="Gallery Image 11" class="w-64 h-64 object-cover rounded-xl shadow-lg flex-shrink-0">
+                    </div>
+                    <div class="flex gap-4 pr-4">
+                        <img src="image01.jpg" alt="Gallery Image 1" class="w-64 h-64 object-cover rounded-xl shadow-lg flex-shrink-0">
+                        <img src="image02.jpg" alt="Gallery Image 2" class="w-64 h-64 object-cover rounded-xl shadow-lg flex-shrink-0">
+                        <img src="image03.jpg" alt="Gallery Image 3" class="w-64 h-64 object-cover rounded-xl shadow-lg flex-shrink-0">
+                        <img src="image04.jpg" alt="Gallery Image 4" class="w-64 h-64 object-cover rounded-xl shadow-lg flex-shrink-0">
+                        <img src="image05.jpg" alt="Gallery Image 5" class="w-64 h-64 object-cover rounded-xl shadow-lg flex-shrink-0">
+                        <img src="image06.jpg" alt="Gallery Image 6" class="w-64 h-64 object-cover rounded-xl shadow-lg flex-shrink-0">
+                        <img src="image07.jpg" alt="Gallery Image 7" class="w-64 h-64 object-cover rounded-xl shadow-lg flex-shrink-0">
+                        <img src="image08.jpg" alt="Gallery Image 8" class="w-64 h-64 object-cover rounded-xl shadow-lg flex-shrink-0">
+                        <img src="image09.jpg" alt="Gallery Image 9" class="w-64 h-64 object-cover rounded-xl shadow-lg flex-shrink-0">
+                        <img src="image10.jpg" alt="Gallery Image 10" class="w-64 h-64 object-cover rounded-xl shadow-lg flex-shrink-0">
+                        <img src="image11.jpg" alt="Gallery Image 11" class="w-64 h-64 object-cover rounded-xl shadow-lg flex-shrink-0">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-12 px-6 max-w-7xl mx-auto border-t border-white/20 text-white">
+            <h2 class="text-2xl font-light serif-font mb-2">Glamour & Signature Looks</h2>
+            <p class="text-pink-100 text-sm mb-6">Radiant glam and tailored artistry created to make you shine.</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-gray-900">
+                <div class="space-y-2 bg-white/90 p-2 rounded-lg">
+                    <img src="image06.jpg" alt="Art Showcase 1" class="aspect-square w-full object-cover rounded-lg">
+                    <h4 class="font-semibold text-sm px-1">Luminous Soft Nude</h4>
+                </div>
+                <div class="space-y-2 bg-white/90 p-2 rounded-lg">
+                    <img src="image07.jpg" alt="Art Showcase 2" class="aspect-square w-full object-cover rounded-lg">
+                    <h4 class="font-semibold text-sm px-1">Bold Smokey Eye</h4>
+                </div>
+                <div class="space-y-2 bg-white/90 p-2 rounded-lg">
+                    <img src="image08.jpg" alt="Art Showcase 3" class="aspect-square w-full object-cover rounded-lg">
+                    <h4 class="font-semibold text-sm px-1">Golden Hour Glow</h4>
+                </div>
+                <div class="space-y-2 bg-white/90 p-2 rounded-lg">
+                    <img src="image09.jpg" alt="Art Showcase 4" class="aspect-square w-full object-cover rounded-lg">
+                    <h4 class="font-semibold text-sm px-1">Classic Red Lip Glam</h4>
+                </div>
+            </div>
+        </section>
+
+        <section id="masterclass-section" class="py-12 px-6 max-w-7xl mx-auto border-t border-white/20 text-white">
+            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <span class="text-xs uppercase tracking-widest text-pink-200 block mb-1">One-On-One Training</span>
+                    <h2 class="text-3xl font-light serif-font">Makeup Masterclass</h2>
+                    <p class="text-sm text-pink-100 mt-2">Invest in your skills. A private, 1-on-1 makeup lesson booked on a day that suits you best.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                    <div class="overflow-hidden rounded-xl border border-white/20 shadow-lg">
+                        <img src="image10.jpg" alt="One-On-One Makeup Masterclass Training" class="w-full h-80 object-cover hover:scale-105 transition duration-500">
+                    </div>
+
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-bold serif-font">Course Outline:</h3>
+                        <ul class="text-sm text-pink-50 space-y-2 list-disc pl-5">
+                            <li>Eyebrow shaping & drawing</li>
+                            <li>Eyeshadow application (for different occasions & eye shapes)</li>
+                            <li>Skin preparation (dry, oily & combination skin)</li>
+                            <li>Foundation shade matching & techniques for an even, natural-looking complexion</li>
+                            <li>Highlight & contour techniques</li>
+                            <li>Brush breakdown & their uses</li>
+                            <li>Interactive Q&A session</li>
+                        </ul>
+                        <div class="pt-4 border-t border-white/20 space-y-2">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-pink-200">Optional Add-ons:</p>
+                            <p class="text-xs text-pink-100">• Bring your own makeup kit and learn using your own products</p>
+                            <p class="text-xs text-pink-100">• Add a beginner starter kit for R2 000 — used during class and yours to keep</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white text-gray-900 p-6 rounded-xl shadow-lg space-y-4">
+                        <div class="border-b border-gray-200 pb-4">
+                            <span class="text-xs text-pink-600 font-bold uppercase tracking-widest">Masterclass Pricing</span>
+                            <p class="text-3xl font-light serif-font text-gray-900 mt-1">R4 000</p>
+                            <p class="text-xs text-gray-500 mt-1">3 Days (4 hours per session, spaced over up to 2 weeks)</p>
+                        </div>
+                        <ul class="text-xs text-gray-600 space-y-2">
+                            <li><strong>Location:</strong> In-studio, Haasendal, Cape Town</li>
+                            <li><strong>Products:</strong> Professional makeup products provided during lessons</li>
+                            <li><strong>What You Get:</strong> Goodie Bag & Certificate of Completion</li>
+                        </ul>
+                        <button onclick="sendWhatsAppMessage('Hello Grace Luxe Beauty, I would like to enquire about registering for the One-on-One Makeup Masterclass (R4 000).')" class="w-full bg-black text-white text-xs uppercase tracking-widest py-3 rounded hover:bg-gray-800 transition font-semibold">
+                            Enquire Masterclass
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-12 px-6 max-w-7xl mx-auto border-t border-white/20 text-white">
+            <h2 class="text-2xl font-light serif-font mb-6">Booking & Studio Policies</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                <div class="bg-white/10 p-5 rounded-lg border border-white/10">
+                    <h4 class="font-bold text-pink-200 mb-1">Booking & Payment</h4>
+                    <p class="text-xs text-pink-100">A 50% non-refundable deposit is required to reserve your booking, with the remaining balance due a day before your appointment to confirm it.</p>
+                </div>
+                <div class="bg-white/10 p-5 rounded-lg border border-white/10">
+                    <h4 class="font-bold text-pink-200 mb-1">Late Arrival</h4>
+                    <p class="text-xs text-pink-100">Late clients accommodated depending on schedule. 15-min grace period applies. Late fees: R100 (15+ min), R300 (30 min), R400 (40–60 min).</p>
+                </div>
+                <div class="bg-white/10 p-5 rounded-lg border border-white/10">
+                    <h4 class="font-bold text-pink-200 mb-1">Cancellations</h4>
+                    <p class="text-xs text-pink-100">Cancellations 24h+ in advance may only be rescheduled at no additional cost (deposits are non-refundable). Cancellations within 24h forfeit deposit.</p>
+                </div>
+                <div class="bg-white/10 p-5 rounded-lg border border-white/10">
+                    <h4 class="font-bold text-pink-200 mb-1">Rescheduling & Early Bird</h4>
+                    <p class="text-xs text-pink-100">Rescheduling 24h+ in advance is free. Rescheduling within 24h incurs R200 fee. Early-bird appointments (before 6am) carry a R120/hr fee.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="booking-section" class="py-12 px-6 max-w-3xl mx-auto border-t border-white/20">
+            <div class="bg-white p-8 rounded-xl border border-gray-200 shadow-xl text-gray-900">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-semibold serif-font mb-2">Instant Booking Request</h2>
+                    <p class="text-xs uppercase tracking-widest text-gray-500">Select details below to generate your WhatsApp booking</p>
+                </div>
+                <form id="appointmentForm" class="space-y-4" onsubmit="sendAppointmentWhatsApp(event)">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Your Full Name</label>
+                        <input type="text" id="appt_name" required class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-black bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Your Contact Number</label>
+                        <input type="tel" id="appt_phone" required class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-black bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Type of Service</label>
+                        <select id="appt_type" required class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-black bg-white">
+                            <option value="">-- Choose Service --</option>
+                            <option value="Soft Glam Makeup">Soft Glam Makeup</option>
+                            <option value="Full Glam Makeup">Full Glam Makeup</option>
+                            <option value="Graduation & Matric Dance Makeup">Graduation & Matric Dance Makeup</option>
+                            <option value="Bridal & Special Event Makeup">Bridal & Special Event Makeup</option>
+                            <option value="One-on-One Makeup Masterclass">One-on-One Makeup Masterclass (R4 000)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Location Preference</label>
+                        <select id="appt_location" required class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-black bg-white">
+                            <option value="In-Studio (Haasendal, Cape Town)">In-Studio (Haasendal, Cape Town)</option>
+                            <option value="Housecall (We come to you)">Housecall (We come to you)</option>
+                            <option value="Travel / Event Venue">Travel / Event Venue</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider mb-1">Preferred Date and Time</label>
+                        <input type="text" id="appt_time" placeholder="e.g. Saturday 14th November around 09:00 AM" required class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-black bg-white">
+                    </div>
+                    <button type="submit" class="w-full bg-black text-white text-xs uppercase tracking-widest py-3 rounded hover:bg-gray-800 transition font-semibold">
+                        Submit Booking via WhatsApp
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <section class="py-12 px-6 max-w-7xl mx-auto border-t border-white/20 text-white">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+            <div>
+                <h2 class="text-3xl font-light serif-font mb-2">Connect With Us</h2>
+                <p class="text-xs text-pink-200 uppercase tracking-widest mb-4">Follow @graceluxebeauty</p>
+                <div class="flex items-center space-x-4">
+                    <a href="https://www.instagram.com/graceluxebeauty/" target="_blank" class="inline-block">
+                        <div class="group relative inline-block">
+                          <button class="focus:outline-none">
+                            <svg viewBox="0 0 16 16" class="bi bi-instagram transform transition-transform duration-300 hover:scale-125 text-white hover:text-pink-200" fill="currentColor" height="38" width="38" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"></path>
+                            </svg>
+                          </button>
+                          <span class="absolute -top-14 left-1/2 transform -translate-x-1/2 z-20 px-4 py-2 text-sm font-bold text-white bg-gray-900 rounded-lg shadow-lg transition-transform duration-300 ease-in-out scale-0 group-hover:scale-100">Instagram</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.tiktok.com/@graceluxebeauty" target="_blank" class="inline-block">
+                        <div class="group relative inline-block">
+                          <button class="focus:outline-none">
+                            <svg viewBox="0 0 24 24" class="transform transition-transform duration-300 hover:scale-125 text-white hover:text-pink-200" fill="currentColor" height="38" width="38" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M12.525 0h3.08c.12 1.01.657 1.974 1.51 2.58 1.018.72 2.235.962 3.472.92v3.136c-1.02-.007-2.028-.288-2.905-.81a6.38 6.38 0 0 1-1.573-1.325v8.526c0 1.54-.42 3.053-1.218 4.372a8.04 8.04 0 0 1-3.284 3.013 8.16 8.16 0 0 1-4.52.545 8.11 8.11 0 0 1-4.053-2.127 8.03 8.03 0 0 1-2.28-4.272 8.21 8.21 0 0 1 .382-4.595 8.06 8.06 0 0 1 2.825-3.513 8.13 8.13 0 0 1 4.417-1.3c.37 0 .738.03 1.103.09v3.25a4.84 4.84 0 0 0-.846-.076 4.908 4.908 0 0 0-3.486 1.436A4.86 4.86 0 0 0 3.82 12.08a4.88 4.88 0 0 0 1.376 3.51 4.92 4.92 0 0 0 3.5.143c1.23-.418 2.2-1.38 2.618-2.61.18-.53.27-1.09.263-1.655V0z"></path>
+                            </svg>
+                          </button>
+                          <span class="absolute -top-14 left-1/2 transform -translate-x-1/2 z-20 px-4 py-2 text-sm font-bold text-white bg-gray-900 rounded-lg shadow-lg transition-transform duration-300 ease-in-out scale-0 group-hover:scale-100">TikTok</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="md:col-span-2 grid grid-cols-3 gap-2">
+                <img src="image12.jpg" alt="Spotlight Content 1" class="w-full aspect-square object-cover rounded shadow">
+                <img src="image13.jpg" alt="Spotlight Content 2" class="w-full aspect-square object-cover rounded shadow">
+                <img src="image14.jpg" alt="Spotlight Content 3" class="w-full aspect-square object-cover rounded shadow">
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black/30 border-t border-white/10 py-6 text-center text-xs text-pink-100 space-y-2">
+        <p>Grace Luxe Beauty · Haasendal, Cape Town · WhatsApp: 084 442 8383</p>
+        <p class="pt-2 text-pink-200">
+            Developed By <a href="https://palexdigital.pages.dev/" target="_blank" class="underline font-semibold hover:text-white transition">paléXdigital</a>
+        </p>
+    </footer>
+
+    <script>
+        function switchPage(page) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function navigateToBooking() {
+            const bookingSection = document.getElementById('booking-section');
+            if (bookingSection) {
+                bookingSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function navigateToMasterclass() {
+            const masterclassSection = document.getElementById('masterclass-section');
+            if (masterclassSection) {
+                masterclassSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Background Video Switcher
+        const videos = document.querySelectorAll('.video-bg');
+        if (videos.length > 0) {
+            let currentVid = 0;
+            setInterval(() => {
+                videos[currentVid].classList.remove('active');
+                currentVid = (currentVid + 1) % videos.length;
+                videos[currentVid].classList.add('active');
+            }, 5000);
+        }
+
+        // WhatsApp Functions
+        function sendAppointmentWhatsApp(e) {
+            e.preventDefault();
+            const name = document.getElementById('appt_name').value;
+            const phone = document.getElementById('appt_phone').value;
+            const type = document.getElementById('appt_type').value;
+            const location = document.getElementById('appt_location').value;
+            const time = document.getElementById('appt_time').value;
+            
+            const message = `Hello Grace Luxe Beauty, my name is ${name} (${phone}). I would like to book for: ${type}. Location: ${location}. Preferred date/time: ${time}.`;
+            sendWhatsAppMessage(message);
+        }
+
+        function sendWhatsAppMessage(messageText) {
+            const encodedMessage = encodeURIComponent(messageText);
+            window.open(`https://wa.me/27844428383?text=${encodedMessage}`, '_blank');
+        }
+
+        // Functional Search Button Script
+        function handleSearch(e) {
+            e.preventDefault();
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            if (!query) return;
+
+            document.querySelectorAll('.highlight-search').forEach(el => {
+                el.classList.remove('highlight-search');
+            });
+
+            const elements = document.querySelectorAll('h1, h2, h3, h4, p, span, li');
+            let matchedElement = null;
+
+            for (let el of elements) {
+                if (el.innerText.toLowerCase().includes(query)) {
+                    matchedElement = el;
+                    break;
+                }
+            }
+
+            if (matchedElement) {
+                matchedElement.classList.add('highlight-search');
+                matchedElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => {
+                    matchedElement.classList.remove('highlight-search');
+                }, 3000);
+            } else {
+                alert('No matching results found for: "' + query + '"');
+            }
+        }
+    </script>
+</body>
+</html>
